@@ -4,13 +4,13 @@ from __future__ import annotations
 
 import sys
 
-from common import ROOT, TASKS, matches, read_jsonl
+from common import CORPUS, TASKS, matches, read_jsonl
 
 
 def main() -> int:
     problems = []
     tasks = read_jsonl(TASKS)
-    corpus = {p.stem: " ".join(p.read_text().split()) for p in (ROOT / "data/corpus").glob("*.md")}
+    corpus = {p.stem: " ".join(p.read_text().split()) for p in CORPUS.glob("*.md")}
     for task in tasks:
         for point in task["key_points"]:
             name = f"{task['id']}: {point['fact']}"
@@ -18,6 +18,12 @@ def main() -> int:
                 problems.append(f"{name}: quote not found")
             if not matches(point["patterns"], point["fact"]):
                 problems.append(f"{name}: the patterns reject the fact itself")
+            for text in point.get("accept", []):
+                if not matches(point["patterns"], text):
+                    problems.append(f"{name}: rejects the paraphrase {text!r}")
+            for text in point.get("reject", []):
+                if matches(point["patterns"], text):
+                    problems.append(f"{name}: accepts the wrong statement {text!r}")
             if matches(point["patterns"], task["question"]):
                 problems.append(f"{name}: repeating the question would count as an answer")
         if task["missing"]:

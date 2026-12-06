@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import sys
 
 from common import ARMS, RESULTS, RUNS, TASKS, library, read_jsonl
@@ -24,7 +25,7 @@ SEARCHES = RESULTS / "searches.json"
 
 def main() -> int:
     settings = Settings()
-    if settings.llm_provider == "mock":
+    if settings.llm_provider == "mock" and not os.environ.get("EVAL_ALLOW_MOCK"):
         print("set BRIEFING_LLM_PROVIDER: results of the mock mean nothing", file=sys.stderr)
         return 2
     RESULTS.mkdir(exist_ok=True)

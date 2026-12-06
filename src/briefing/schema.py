@@ -13,8 +13,10 @@ Status = Literal[
     "unreviewed",  # this mode has no reviewer
     "revision_limit",  # issues remained after the last allowed revision
     "incomplete",  # a step failed after some work was done; partial output is returned
+    "no_answer",  # the briefing ended with no statements, only unresolved parts
     "failed",  # nothing usable was produced
 ]
+COMPLETED = ("approved", "unreviewed", "revision_limit")
 Problem = Literal["unsupported", "contradicted", "wrong_citation", "missing_information"]
 
 

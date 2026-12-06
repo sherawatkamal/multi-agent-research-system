@@ -31,7 +31,9 @@ Return only JSON:
 {{"findings": [{{"claim": "...", "evidence_ids": ["E1"]}}], "unresolved": ["..."]}}"""
 
 SINGLE = f"You are a research analyst. {BRIEFING_RULES}\n{DATA_RULE}"
-WRITER = f"You are a writer. You receive findings from a research analyst. {BRIEFING_RULES}"
+WRITER = (
+    f"You are a writer. You receive findings from a research analyst. {BRIEFING_RULES}\n{DATA_RULE}"
+)
 
 REVIEWER = f"""You review a research briefing against its evidence. Check every statement.
 Report an issue only for these problems:

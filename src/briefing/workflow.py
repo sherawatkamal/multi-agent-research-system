@@ -63,7 +63,22 @@ def parse_output[T: BaseModel](text: str, model: type[T]) -> T:
 
 
 def numbers(text: str) -> set[str]:
-    return {n.replace(",", "") for n in re.findall(r"\d+(?:[.,]\d+)*", text)}
+    """Figures in a text, ignoring evidence ids and leading zeros ("03" equals "3")."""
+    text = re.sub(r"\bE\d+\b", " ", text)
+    found = (n.replace(",", "") for n in re.findall(r"\d+(?:[.,]\d+)*", text))
+    return {n.lstrip("0") or "0" if n.isdigit() else n for n in found}
+
+
+def withholds(issue: Issue) -> bool:
+    """Statements kept back when objections remain.
+
+    The reviewer's "unsupported" and "contradicted" verdicts, and citations of evidence that does
+    not exist. A figure the code check cannot find stays a revision instruction only: dates and
+    quarters can be written in ways the check does not recognise.
+    """
+    if issue.source == "check":
+        return issue.problem == "wrong_citation"
+    return issue.problem in ("unsupported", "contradicted")
 
 
 def check_draft(draft: Draft, evidence: list[Evidence]) -> list[Issue]:
@@ -366,28 +381,26 @@ class Workflow:
                 "final": {"statements": partial, "unresolved": unresolved},
             }
         draft = state.drafts[-1]
+        # Objections to the published draft are honoured even if a later step failed.
+        reviewed = state.mode == "multi_review" and len(state.reviews) == len(state.drafts)
+        issues = state.reviews[-1].issues if reviewed else []
+        withheld = {i.statement for i in issues if withholds(i)}
         status: Status
-        withheld: set[int] = set()
         if state.error:
             status = "incomplete"
         elif state.mode != "multi_review":
             status = "unreviewed"
-        elif not state.reviews[-1].issues:
+        elif not issues:
             status = "approved"
         else:
             status = "revision_limit"
-            withheld = {
-                i.statement
-                for i in state.reviews[-1].issues
-                if i.problem in ("unsupported", "contradicted")
-            }
         numbered = list(enumerate(draft.statements, start=1))
         final = draft.model_dump()
         final["statements"] = [s.model_dump() for i, s in numbered if i not in withheld]
-        if withheld and not final["statements"]:
-            return {"status": "failed", "withheld": [s.model_dump() for _, s in numbered]}
-        return {
-            "status": status,
-            "final": final,
-            "withheld": [s.model_dump() for i, s in numbered if i in withheld],
-        }
+        hidden = [s.model_dump() for i, s in numbered if i in withheld]
+        if not final["statements"]:
+            if hidden:
+                return {"status": "failed", "withheld": hidden}
+            if status != "incomplete":
+                status = "no_answer"
+        return {"status": status, "final": final, "withheld": hidden}

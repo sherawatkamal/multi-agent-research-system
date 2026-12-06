@@ -7,7 +7,7 @@ import sys
 import uuid
 
 from briefing.config import Settings
-from briefing.schema import State
+from briefing.schema import COMPLETED, State
 from briefing.workflow import Workflow
 
 
@@ -63,4 +63,4 @@ def main(argv: list[str] | None = None) -> int:
         print(f"error: {exc}", file=sys.stderr)
         return 2
     print(render(state))
-    return 0 if state.status in ("approved", "unreviewed", "revision_limit") else 1
+    return 0 if state.status in COMPLETED else 1

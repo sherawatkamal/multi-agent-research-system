@@ -89,7 +89,7 @@ def test_findings_with_invented_evidence_are_dropped(flow):
 def test_a_question_without_an_answer_yields_only_unresolved_parts(flow):
     workflow, _ = flow(draft(unresolved=("revenue",)))
     state = workflow.run("t", "q?", "single", EVIDENCE)
-    assert (state.status, state.final.unresolved) == ("unreviewed", ["revenue"])
+    assert (state.status, state.final.unresolved) == ("no_answer", ["revenue"])
 
 
 def test_malformed_output_is_repaired_once(flow):
@@ -180,3 +180,37 @@ def test_no_matching_document_fails_without_writing(flow):
 def test_empty_question_is_rejected(flow):
     with pytest.raises(ValueError, match="empty"):
         flow()[0].run("t", "  ")
+
+
+def test_objections_survive_a_failure_in_the_revision(flow):
+    """Review finding 4: a failed or late revision must not publish what the reviewer rejected."""
+    workflow, _ = flow(RESEARCH, BAD, {"issues": [issue(2)]}, LLMError("timeout"))
+    state = workflow.run("t", "q?", evidence=EVIDENCE)
+    assert state.status == "incomplete"
+    assert [s.text for s in state.final.statements] == ["It launched in 2019."]
+    assert [s.text for s in state.withheld] == ["It is very popular."]
+
+
+def test_an_empty_briefing_is_not_approved(flow):
+    """Review finding 5: removing every statement is not an approved answer."""
+    empty = draft(unresolved=("everything",))
+    workflow, _ = flow(RESEARCH, BAD, {"issues": [issue(1), issue(2)]}, empty, OK)
+    assert workflow.run("t", "q?", evidence=EVIDENCE).status == "no_answer"
+
+
+def test_invented_citations_are_withheld_at_the_limit(flow):
+    """Review finding 6."""
+    invented = draft(("It launched in 2019.", ["E1"]), ("It has staff.", ["E9"]))
+    workflow, _ = flow(RESEARCH, *[invented, OK] * 3)
+    state = workflow.run("t", "q?", evidence=EVIDENCE)
+    assert (state.status, [s.text for s in state.withheld]) == ("revision_limit", ["It has staff."])
+
+
+@pytest.mark.parametrize("text", ["It launched in 2019 (E1).", "It launched on 2019-03-03."])
+def test_figure_check_ignores_evidence_ids_and_leading_zeros(text):
+    from briefing.schema import Draft, Evidence
+    from briefing.workflow import check_draft
+
+    evidence = [Evidence(evidence_id="E1", doc_id="a", title="t", url="",
+                         text="It launched on 3 March 2019.")]  # fmt: skip
+    assert check_draft(Draft.model_validate(draft((text, ["E1"]))), evidence) == []
