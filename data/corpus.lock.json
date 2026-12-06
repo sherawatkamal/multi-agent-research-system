@@ -1,0 +1,125 @@
+{
+  "source_commit": "28ae6b00c1474f6f7a903a7cf3c8a36a1963edb6",
+  "documents": {
+    "history": {
+      "title": "History of GitLab",
+      "url": "https://handbook.gitlab.com/handbook/company/history/",
+      "sha256": "4c7c2498038cb20f4840fc647aae52a9e9e33196ab365840d2e76ef5471e7cc5"
+    },
+    "public-company": {
+      "title": "Being a public company",
+      "url": "https://handbook.gitlab.com/handbook/company/being-a-public-company/",
+      "sha256": "1103a8fc5931fbbd9356b80968ae126c4c233d68f57a36d2bf728a350b345207"
+    },
+    "mission": {
+      "title": "GitLab Mission",
+      "url": "https://handbook.gitlab.com/handbook/company/mission/",
+      "sha256": "7e254a3dfab2ecd8a0cd2fdf316aadd3b26da754f0933a5287c31f63939240a3"
+    },
+    "vision": {
+      "title": "GitLab Vision",
+      "url": "https://handbook.gitlab.com/handbook/company/vision/",
+      "sha256": "f2fbc55f24fab18dc6bdf7ec57fe0f8656bb787e056edf8c0683b98a95374325"
+    },
+    "stewardship": {
+      "title": "Our stewardship of GitLab",
+      "url": "https://handbook.gitlab.com/handbook/company/stewardship/",
+      "sha256": "f7d1a0d002aeca1ac242840cb10dfba446f13c30c580f65a84b31952f31219a6"
+    },
+    "still-a-startup": {
+      "title": "Still a Startup",
+      "url": "https://handbook.gitlab.com/handbook/company/still-a-startup/",
+      "sha256": "f0be86bb6d69cba4b1c6e6619f41c76d7432c43343e57c50e052c01ca316a086"
+    },
+    "kpis": {
+      "title": "KPIs",
+      "url": "https://handbook.gitlab.com/handbook/company/kpis/",
+      "sha256": "e71acdeb4fd9e2da3c6ed37140df6ed050a70b000478bfcb3d8871f8a2805c69"
+    },
+    "cadence": {
+      "title": "Cadence",
+      "url": "https://handbook.gitlab.com/handbook/company/cadence/",
+      "sha256": "64e640a78aab54b3debd0248d856983226ad98c59346213a5d6f857521d75d59"
+    },
+    "offsite": {
+      "title": "E-Group offsite",
+      "url": "https://handbook.gitlab.com/handbook/company/offsite/",
+      "sha256": "3b04c405bf7da234e54ca68d553ed75e49d9924d09cee49fb6e254d2c736dc11"
+    },
+    "all-remote": {
+      "title": "All Remote",
+      "url": "https://handbook.gitlab.com/handbook/company/culture/all-remote/",
+      "sha256": "b007eda8d3063fe80c15ec42ae3e567bcf62ccd303ba64c8d4bf590fc1fe1138"
+    },
+    "time-off-types": {
+      "title": "Time Off Types",
+      "url": "https://handbook.gitlab.com/handbook/people-group/time-off-and-absence/time-off-types/",
+      "sha256": "60b9c26e21c4c4b3d77ef0117c89b92276f8944d1cf422680e2b863af0f15394"
+    },
+    "compensation": {
+      "title": "Compensation at Gitlab",
+      "url": "https://handbook.gitlab.com/handbook/total-rewards/compensation/",
+      "sha256": "b19b0be8fbb16475c5971a2c1945a0befbf09e9952808ec91c33c3e85b01609d"
+    },
+    "hiring": {
+      "title": "Hiring & Talent Acquisition Handbook",
+      "url": "https://handbook.gitlab.com/handbook/hiring/",
+      "sha256": "eb600e2875fe355f4365a67c8139598dc1ce2d41bbabcad9a3cd7412e848d212"
+    },
+    "leadership": {
+      "title": "Leadership",
+      "url": "https://handbook.gitlab.com/handbook/leadership/",
+      "sha256": "25ed56eb43fc60ad131d205deb2f47436fc2a7dcf81b0a9d3839f27c0ae6c0ad"
+    },
+    "ceo": {
+      "title": "CEO",
+      "url": "https://handbook.gitlab.com/handbook/ceo/",
+      "sha256": "a6c42cfbb267ae6c578c7262c8b6b2941755738e0d8fc85e29fdaef6ba66fb78"
+    },
+    "security": {
+      "title": "Security at GitLab",
+      "url": "https://handbook.gitlab.com/handbook/security/",
+      "sha256": "c0b53422150dcdf3578c9151ef3372a6c96fe7e5b8ad0c7dc3ca9d39cd78d1c2"
+    },
+    "product": {
+      "title": "Product Handbook",
+      "url": "https://handbook.gitlab.com/handbook/product/",
+      "sha256": "39488de48fdffba6c3e993aa40ed4d355cfb7ca6582639041e51ad20bfa91bed"
+    },
+    "marketing": {
+      "title": "Marketing",
+      "url": "https://handbook.gitlab.com/handbook/marketing/",
+      "sha256": "e61d0a28385267aaeed9b8198051a4560b3e1ccac761ee28867b450a0bdbbe91"
+    },
+    "all-company-meetings": {
+      "title": "GitLab All-Company Meetings",
+      "url": "https://handbook.gitlab.com/handbook/company/gitlab-all-company-meetings/",
+      "sha256": "a3b073ab4566352eb45f3d77a13c499fa4a80c9f863e8c49ab6e4e9ccf69ffa5"
+    },
+    "china-licensing": {
+      "title": "GitLab licensing technology to independent Chinese company FAQ",
+      "url": "https://handbook.gitlab.com/handbook/company/faq-gitlab-licensing-technology-to-independent-chinese-company/",
+      "sha256": "27deef9d0d19aa9a2ad83ec99a2d06727d0eee883ddc911a1cc8610275b60551"
+    },
+    "amas": {
+      "title": "AMAs",
+      "url": "https://handbook.gitlab.com/handbook/company/amas/",
+      "sha256": "6cce4588d0421a7eba2c832e56e84a895c3cef7c20d07e36ff0f413d5baae9e7"
+    },
+    "operating-principles": {
+      "title": "Operating Principles",
+      "url": "https://handbook.gitlab.com/handbook/company/operating-principles/",
+      "sha256": "376fac51b5585df7762008727a5cf5a0720e03b834ecd445a7d94322f6489e9f"
+    },
+    "finance": {
+      "title": "Finance",
+      "url": "https://handbook.gitlab.com/handbook/finance/",
+      "sha256": "6db5d6b3f5d1168521286e36c53279183d68a84f825bcd0eebd459466cdba288"
+    },
+    "support": {
+      "title": "Support Team Handbook",
+      "url": "https://handbook.gitlab.com/handbook/support/",
+      "sha256": "daf18f1d962b5965150297f302e340fb7c49d1a7985fcf82bfe36da2ea404360"
+    }
+  }
+}
