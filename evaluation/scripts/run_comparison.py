@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import os
 import sys
 
@@ -61,8 +62,10 @@ def main() -> int:
                     "max_model_calls": settings.max_model_calls,
                 },
             }
+            # Addresses copied from the handbook are not kept in results.
+            line = re.sub(r"[\w.+-]+@[\w-]+\.[\w.]+", "[email]", json.dumps(record))
             with RUNS.open("a") as file:
-                file.write(json.dumps(record) + "\n")
+                file.write(line + "\n")
             print(task["id"], arm, state.status, state.totals(), flush=True)
     return 0
 

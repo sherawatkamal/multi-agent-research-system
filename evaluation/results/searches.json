@@ -1,0 +1,74 @@
+{
+  "r01": [
+    "Summarise how GitLab started and how it developed from 2011 to the end of its Y Combinator programme in 2015.",
+    "GitLab founding and early development",
+    "GitLab Y Combinator programme 2011-2015",
+    "GitLab growth and milestones 2011-2015"
+  ],
+  "r02": [
+    "Prepare a briefing on GitLab's move to becoming a public company: milestones, listing details and what it expects to gain.",
+    "GitLab IPO listing details",
+    "GitLab public company milestones",
+    "GitLab stock market benefits expectations"
+  ],
+  "r03": [
+    "Explain GitLab's arrangement with the independent Chinese company JiHu: product distributions, code flow and infrastructure separation.",
+    "site:gitlab.com JiHu arrangement",
+    "site:gitlab.com JiHu product distribution",
+    "site:gitlab.com JiHu infrastructure separation"
+  ],
+  "r04": [
+    "Brief a prospective customer on GitLab's business model and its promises about the open source codebase.",
+    "GitLab business model AND open source codebase",
+    "GitLab revenue streams AND open source software",
+    "GitLab promises AND open source code transparency"
+  ],
+  "r05": [
+    "Summarise GitLab's flexible paid time off policy for a new manager.",
+    "GitLab flexible paid time off policy",
+    "GitLab paid time off policy for managers",
+    "GitLab employee time off benefits"
+  ],
+  "r06": [
+    "Describe how GitLab structures total compensation and how salary ranges are set.",
+    "GitLab total compensation structure",
+    "GitLab salary range setting process",
+    "GitLab compensation and benefits policies"
+  ],
+  "r07": [
+    "Explain the time horizons GitLab uses for mission, vision and strategy, and how often each is reviewed.",
+    "site:gitlab.com (mission statement AND time horizon) OR (vision statement AND time frame) OR (company strategy AND review frequency)",
+    "site:gitlab.com (mission statement OR vision statement OR company strategy) AND (time horizon OR time frame OR review frequency)",
+    "site:gitlab.com (time horizon OR time frame OR review frequency) AND (mission statement OR vision statement OR company strategy)"
+  ],
+  "r08": [
+    "Describe the purpose, timing, participants and roles of GitLab's executive group offsite.",
+    "GitLab executive group offsite purpose",
+    "GitLab executive group offsite timing",
+    "GitLab executive group offsite participants roles"
+  ],
+  "r09": [
+    "Summarise how GitLab uses company-wide meetings and how they relate to earnings announcements.",
+    "site:gitlab.com (GitLab company-wide meetings AND earnings announcements)",
+    "site:gitlab.com (GitLab company-wide meetings AND quarterly results)",
+    "site:gitlab.com (GitLab company-wide meetings AND investor relations)"
+  ],
+  "r10": [
+    "Trace the growth of GitLab's team, funding and user base over time, with dates.",
+    "GitLab team size history",
+    "GitLab funding timeline",
+    "GitLab user base growth over time"
+  ],
+  "r11": [
+    "Summarise GitLab's sick time policy, and report what sick leave costs the company each year.",
+    "GitLab sick time policy",
+    "GitLab employee sick leave benefits",
+    "GitLab annual sick leave costs"
+  ],
+  "r12": [
+    "Report what kind of company JiHu is, how GitLab reviews code that JiHu contributes, and JiHu's annual revenue.",
+    "site:github.com JiHu company type",
+    "site:gitlab.com JiHu code review process",
+    "site:www.google.com or site:www.bloomberg.com JiHu annual revenue"
+  ]
+}

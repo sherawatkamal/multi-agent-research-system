@@ -40,7 +40,9 @@ def main() -> int:
         state = State.model_validate(
             {**record, "evidence": [e.model_dump() for e in evidence]}, extra="ignore"
         )
-        for s in state.final.statements if state.final else []:
+        published = state.final.statements if state.final else []
+        # Withheld statements are audited too, to measure whether the reviewer was right.
+        for s in [*published, *state.withheld]:
             key = statement_key(state.question, s.text, s.citations)
             items[key] = {
                 "key": key,

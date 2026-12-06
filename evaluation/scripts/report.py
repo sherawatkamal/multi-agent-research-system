@@ -65,6 +65,13 @@ def score(task: dict[str, Any], record: dict[str, Any], labels: dict[str, Any]) 
         row["partly_supported"] = sum(v["support"] == "partial" for v in verdicts)
         row["contradicted"] = sum(v["support"] == "contradicted" for v in verdicts)
         row["wrong_citation"] = sum(not v["citation_ok"] for v in verdicts)
+        held = [
+            labels.get(statement_key(state.question, s.text, s.citations)) for s in state.withheld
+        ]
+        row["withheld_audited"] = sum(v is not None for v in held)
+        row["withheld_unsupported"] = sum(
+            v is not None and v["support"] in ("unsupported", "contradicted") for v in held
+        )
     return row
 
 
@@ -90,7 +97,15 @@ def summarise(rows: list[dict[str, Any]]) -> dict[str, Any]:
         "mean_output_tokens": statistics.fmean(r["output_tokens"] for r in rows),
         "median_duration_s": statistics.median(r["duration_s"] for r in rows),
     }
-    for key in ("unsupported", "partly_supported", "contradicted", "wrong_citation", "unlabelled"):
+    for key in (
+        "unsupported",
+        "partly_supported",
+        "contradicted",
+        "wrong_citation",
+        "unlabelled",
+        "withheld_audited",
+        "withheld_unsupported",
+    ):
         if key in rows[0]:
             out[key] = total(key)
     return out
