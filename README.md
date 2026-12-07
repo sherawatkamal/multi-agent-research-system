@@ -65,7 +65,11 @@ make serve                                    # API: POST /briefings, GET /brief
 make ui                                       # timeline, research findings, drafts, reviews, final briefing, sources
 ```
 
-![UI screenshot](assets/ui.png)
+![Reviewer mode with the real model: three statements published, two withheld after two revisions](assets/ui.png)
+
+A real run of the default question in reviewer mode. The reviewer withheld "JiHu will set up their own terms of service", which the handbook states almost word for word. The "Drafts and reviews" tab shows each draft and the reviewer's issues:
+
+![Drafts and reviews tab](assets/ui_reviews.png)
 
 ## Evaluation methodology
 
